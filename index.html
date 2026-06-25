@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài đọc song ngữ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-left {
+  position: absolute;
+  left: 15px;
+}
+
+.header-left a {
+  text-decoration: none;
+  color: #7a4e3e;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-left a:hover {
+  color: #ff6b6b;
+}
+
+.header-center {
+  font-size: 28px;
+  text-align: center;
+  padding: 0 120px; /* chừa chỗ cho Home */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+body {
+  font-family: Arial;
+  background-color: #fff8f0;
+  margin: 0;
+  text-align: center;
+}
+
+/* HEADER */
+header {
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-center {
+  font-size: 28px;
+}
+
+/* BUTTON */
+.controls {
+  margin: 20px;
+}
+
+button {
+  padding: 10px 16px;
+  margin: 5px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #a0e7e5;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ffb3ba;
+}
+
+/* CONTENT */
+.container {
+  width: 80%;
+  margin: auto;
+  text-align: left;
+  font-size: 22px;
+}
+
+.pair {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pair.active {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: scale(1.02);
+}
+
+.speaker-icon{
+  float:right;
+  cursor:pointer;
+  color:#4a7c59;
+  margin-left:10px;
+}
+
+.speaker-icon:hover{
+  color:#ff6b6b;
+}
+
+/* EN */
+.en {
+  background: #d8f3dc;
+  padding: 12px;
+}
+
+/* VI */
+.vi {
+  background: #e3fdfd;
+  padding: 12px;
+  font-style: italic;
+  display: none;
+}
+
+/* footer */
+footer {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fff0e1;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  header{
+    padding: 12px 10px;
+  }
+
+  .header-left{
+    left: 10px;
+    top: 12px;
+  }
+
+  .header-left a{
+    font-size: 16px;
+  }
+
+  .header-center{
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 0 70px; /* tránh đè vào Home */
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .container{
+    width: 95%;
+    font-size: 18px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="https://ketng91.github.io/khoathpt_Docsongngutubaihoc/">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+  </div>
+
+  <div class="header-center">
+    CLOTHES FROM THE OCEAN
+  </div>
+</header>
+
+<div class="controls">
+  <button onclick="autoPlay()">▶ Auto đọc</button>
+  <button onclick="stopAuto()">⏹ Dừng</button>
+
+<button onclick="toggleAllVI()" id="toggleBtn">Hiện bản dịch</button>
+</div>
+
+<div class="container">
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    CLOTHES FROM THE OCEAN
+  </div>
+  <div class="vi">
+    QUẦN ÁO ĐƯỢC TẠO RA TỪ ĐẠI DƯƠNG
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Every year, millions of tons of trash enter our oceans, and a large part of this waste consists of abandoned fishing nets and plastic bottles.
+  </div>
+  <div class="vi">
+    Mỗi năm, hàng triệu tấn rác thải đổ vào đại dương, và phần lớn trong số đó là lưới đánh cá bị bỏ lại cùng các chai nhựa.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    This plastic pollution does not just make the water dirty; it is a deadly trap for marine animals like dolphins, whales, and sea turtles.
+  </div>
+  <div class="vi">
+    Ô nhiễm nhựa không chỉ làm nước biển bẩn hơn mà còn trở thành cái bẫy chết người đối với các loài động vật biển như cá heo, cá voi và rùa biển.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Animals often get caught in the nets or swallow small plastic pieces, which can lead to serious injuries or death.
+  </div>
+  <div class="vi">
+    Các loài động vật thường mắc kẹt trong lưới hoặc nuốt phải những mảnh nhựa nhỏ, điều này có thể dẫn đến thương tích nghiêm trọng hoặc tử vong.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    To address this marine crisis, several innovative fashion companies are transforming ocean waste into high-quality clothing.
+  </div>
+  <div class="vi">
+    Để giải quyết cuộc khủng hoảng biển này, nhiều công ty thời trang sáng tạo đang biến rác thải đại dương thành quần áo chất lượng cao.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    They cooperate with local fishermen to collect old plastic nets and bottles from the sea.
+  </div>
+  <div class="vi">
+    Họ hợp tác với ngư dân địa phương để thu gom lưới nhựa cũ và chai nhựa từ biển.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    After gathering the trash, factories wash it thoroughly, chop it into tiny pieces, and melt it down.
+  </div>
+  <div class="vi">
+    Sau khi thu gom rác, các nhà máy làm sạch kỹ lưỡng, nghiền nhỏ rồi nung chảy chúng.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    This recycled material is then turned into a strong yarn used to make eco-friendly swimsuits, jackets, and running shoes.
+  </div>
+  <div class="vi">
+    Vật liệu tái chế này sau đó được biến thành sợi bền chắc dùng để sản xuất đồ bơi, áo khoác và giày chạy bộ thân thiện với môi trường.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Choosing these recycled products offers significant environmental advantages.
+  </div>
+  <div class="vi">
+    Việc lựa chọn các sản phẩm tái chế này mang lại nhiều lợi ích đáng kể cho môi trường.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Traditional clothing production requires a massive amount of crude oil and fresh water, which releases harmful gases into the atmosphere.
+  </div>
+  <div class="vi">
+    Việc sản xuất quần áo theo cách truyền thống đòi hỏi lượng lớn dầu thô và nước ngọt, đồng thời thải ra các khí gây hại vào bầu khí quyển.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    In contrast, manufacturing apparel from ocean plastic uses much less energy and generates fewer carbon emissions.
+  </div>
+  <div class="vi">
+    Ngược lại, sản xuất quần áo từ nhựa đại dương tiêu tốn ít năng lượng hơn nhiều và tạo ra ít khí thải carbon hơn.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Furthermore, it helps clear dangerous waste from natural habitats, giving marine life a safer place to live.
+  </div>
+  <div class="vi">
+    Hơn nữa, cách làm này còn giúp loại bỏ rác thải nguy hiểm khỏi môi trường sống tự nhiên, mang lại nơi cư trú an toàn hơn cho sinh vật biển.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    However, saving the oceans requires more than just recycling old trash.
+  </div>
+  <div class="vi">
+    Tuy nhiên, việc cứu các đại dương đòi hỏi nhiều hơn là chỉ tái chế rác thải cũ.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Experts state that consumers must also rethink their shopping habits.
+  </div>
+  <div class="vi">
+    Các chuyên gia cho rằng người tiêu dùng cũng cần xem xét lại thói quen mua sắm của mình.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Instead of purchasing cheap items that are quickly thrown away, people should invest in durable garments that last for years.
+  </div>
+  <div class="vi">
+    Thay vì mua những món đồ rẻ tiền nhanh chóng bị vứt bỏ, mọi người nên đầu tư vào các loại quần áo bền có thể sử dụng trong nhiều năm.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    By reducing the demand for new plastic products and supporting green brands, everyday shoppers can become active protectors of the sea.
+  </div>
+  <div class="vi">
+    Bằng cách giảm nhu cầu đối với các sản phẩm nhựa mới và ủng hộ các thương hiệu xanh, người tiêu dùng hằng ngày có thể trở thành những người bảo vệ biển cả tích cực.
+  </div>
+</div>
+
+
+</div>
+<footer>© Lớp Anh thầy Kết</footer>
+
+<script>
+let showAll = false;
+
+function toggleAllVI() {
+  const viList = document.querySelectorAll('.vi');
+  const btn = document.getElementById('toggleBtn');
+
+  showAll = !showAll;
+
+  viList.forEach(v => {
+    v.style.display = showAll ? 'block' : 'none';
+  });
+
+  btn.innerText = showAll ? 'Ẩn bản dịch' : 'Hiện bản dịch';
+}
+
+/* ===== TOGGLE DỊCH TỪNG CÂU ===== */
+function toggleVI(el) {
+  const vi = el.querySelector('.vi');
+  vi.style.display = (vi.style.display === 'block') ? 'none' : 'block';
+}
+
+/* ===== SPEECH ===== */
+function speak(text){
+
+  speechSynthesis.cancel();
+
+  const utter = new SpeechSynthesisUtterance(text);
+
+  utter.lang = "en-US";
+
+  // đọc tự nhiên hơn
+  utter.rate = 0.9;
+  utter.pitch = 1.1;
+  utter.volume = 1;
+
+  const voices = speechSynthesis.getVoices();
+
+  // ưu tiên các giọng nữ
+  const femaleVoice =
+      voices.find(v => v.name.includes("Jenny")) ||
+      voices.find(v => v.name.includes("Aria")) ||
+      voices.find(v => v.name.includes("Female")) ||
+      voices.find(v => v.name.includes("Zira")) ||
+      voices.find(v => v.name.includes("Samantha")) ||
+      voices.find(v => v.name.includes("Google UK English Female")) ||
+      voices.find(v => v.name.includes("Google US English")) ||
+      voices.find(v => v.lang === "en-US");
+
+  if(femaleVoice){
+      utter.voice = femaleVoice;
+      console.log("Using voice:", femaleVoice.name);
+  }
+
+  speechSynthesis.speak(utter);
+}
+/* DOUBLE CLICK ĐỂ NGHE */
+document.querySelectorAll('.pair').forEach(pair => {
+  pair.addEventListener('dblclick', () => {
+    const text = pair.querySelector('.en').innerText;
+    speechSynthesis.cancel();
+    speak(text);
+  });
+});
+
+/* ===== AUTO ĐỌC ===== */
+let index = 0;
+let interval;
+
+function autoPlay() {
+  const pairs = document.querySelectorAll('.pair');
+  index = 0;
+
+  speechSynthesis.cancel();
+
+  interval = setInterval(() => {
+    if (index >= pairs.length) {
+      clearInterval(interval);
+      return;
+    }
+
+    const text = pairs[index].querySelector('.en').innerText;
+    speak(text);
+
+    index++;
+  }, 3500);
+}
+
+function stopAuto() {
+  clearInterval(interval);
+  speechSynthesis.cancel();
+}
+
+document.querySelectorAll('.en').forEach(en => {
+
+  const text = en.innerText.trim();
+
+  const icon = document.createElement('i');
+
+  icon.className =
+    'fa-solid fa-volume-high speaker-icon';
+
+  icon.onclick = function(e){
+    e.stopPropagation();
+    speak(text);
+  };
+
+  en.appendChild(icon);
+
+});
+
+speechSynthesis.onvoiceschanged = () => {
+  speechSynthesis.getVoices();
+};
+
+</script>
+
+</body>
+</html>
